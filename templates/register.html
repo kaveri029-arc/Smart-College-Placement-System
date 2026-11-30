@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | SmartPlacement</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F5F3FF;
+            min-height: 100vh;
+        }
+
+        .registration-page {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .registration-left {
+            width: 40%;
+            background: linear-gradient(135deg, #4B3DBB, #7865E8);
+            color: white;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #DCD5FF;
+        }
+
+        .left-content {
+            max-width: 440px;
+        }
+
+        .left-content h1 {
+            font-size: 38px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .left-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #EEEAFE;
+            margin-bottom: 28px;
+        }
+
+        .benefit {
+            margin: 17px 0;
+            font-size: 15px;
+        }
+
+        .left-footer {
+            font-size: 13px;
+            color: #E1DCFF;
+        }
+
+        .registration-right {
+            width: 60%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 25px;
+        }
+
+        .registration-card {
+            width: 100%;
+            max-width: 570px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(65, 48, 140, 0.12);
+        }
+
+        .registration-card h2 {
+            color: #30236F;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .error-message {
+            background: #FEE2E2;
+            color: #B91C1C;
+            padding: 11px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .register-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #403575;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DCD8EF;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: #FCFBFF;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #6855D9;
+            box-shadow: 0 0 0 2px rgba(104, 85, 217, 0.12);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .register-form button {
+            grid-column: 1 / -1;
+            padding: 14px;
+            background: #5B4BDB;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-form button:hover {
+            background: #4031B5;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .form-footer a {
+            color: #5B4BDB;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 850px) {
+            .registration-left {
+                display: none;
+            }
+
+            .registration-right {
+                width: 100%;
+                padding: 20px 12px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .register-form {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width,
+            .register-form button {
+                grid-column: auto;
+            }
+
+            .registration-card {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="registration-page">
+
+    <div class="registration-left">
+        <div class="brand">Smart<span>Placement</span></div>
+
+        <div class="left-content">
+            <h1>Build Your Future With Us!</h1>
+
+            <p>
+                Discover career opportunities, connect with top companies
+                and take the next step towards your dream career.
+            </p>
+
+            <div class="benefit">✓ Explore Latest Job Opportunities</div>
+            <div class="benefit">✓ Check Your Placement Eligibility</div>
+            <div class="benefit">✓ Track Your Applications</div>
+            <div class="benefit">✓ Get Interview Updates</div>
+        </div>
+
+        <div class="left-footer">
+            Smart College Placement Management System
+        </div>
+    </div>
+
+    <div class="registration-right">
+        <div class="registration-card">
+
+            <h2>Create Your Account</h2>
+            <p class="subtitle">
+                Register now and start your career journey.
+            </p>
+
+            {% if message %}
+            <p class="error-message">{{ message }}</p>
+            {% endif %}
+
+            <form action="/register" method="POST" class="register-form">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Create password"
+                           minlength="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone"
+                           placeholder="Enter phone number">
+                </div>
+
+                <div class="form-group">
+                    <label>Course</label>
+                    <input type="text" name="course"
+                           placeholder="Example: BSc Computer Science">
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" name="department"
+                           placeholder="Example: Computer Science">
+                </div>
+
+                <div class="form-group">
+                    <label>Passing Year</label>
+                    <input type="number" name="passing_year"
+                           placeholder="Example: 2027">
+                </div>
+
+                <div class="form-group">
+                    <label>Percentage</label>
+                    <input type="number" name="percentage"
+                           placeholder="Enter percentage"
+                           min="0" max="100" step="0.01">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Skills</label>
+                    <textarea name="skills" rows="3"
+                              placeholder="Python, Java, SQL"></textarea>
+                </div>
+
+                <button type="submit">Create Account →</button>
+
+            </form>
+
+            <p class="form-footer">
+                Already have an account?
+                <a href="/login">Login here</a>
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

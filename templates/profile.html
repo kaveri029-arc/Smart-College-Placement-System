@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - SmartPlacement</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .profile-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .profile-container h1 {
+            color: #5B4BDB;
+            text-align: center;
+        }
+
+        .profile-detail {
+            padding: 12px;
+            margin: 10px 0;
+            background: #F5F6FC;
+            border-radius: 8px;
+        }
+
+        .profile-detail strong {
+            color: #5B4BDB;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <h1>👤 My Profile</h1>
+
+    <div class="profile-detail">
+        <strong>Full Name:</strong> {{ profile[0] }}
+    </div>
+
+    <div class="profile-detail">
+        <strong>Email:</strong> {{ profile[1] }}
+    </div>
+
+    <div class="profile-detail">
+        <strong>Phone:</strong> {{ profile[2] or 'Not Available' }}
+    </div>
+
+    <div class="profile-detail">
+        <strong>Course:</strong> {{ profile[3] or 'Not Available' }}
+    </div>
+
+    <div class="profile-detail">
+        <strong>Department:</strong> {{ profile[4] or 'Not Available' }}
+    </div>
+
+    <div class="profile-detail">
+        <strong>Passing Year:</strong> {{ profile[5] or 'Not Available' }}
+    </div>
+
+    <div class="profile-detail">
+        <strong>Percentage:</strong> {{ profile[6] or 'Not Available' }}%
+    </div>
+
+    <div class="profile-detail">
+        <strong>Skills:</strong> {{ profile[7] or 'Not Available' }}
+    </div>
+    <p><strong>Resume:</strong></p>
+
+{% if profile[8] %}
+    <a href="{{ url_for('download_resume') }}">
+        📄 View / Download Resume
+    </a>
+{% else %}
+    <p>No Resume Uploaded</p>
+{% endif %}
+
+    <br>
+<a href="{{ url_for('edit_profile') }}">
+    ✏️ Edit Profile
+</a>
+    <a href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+   <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

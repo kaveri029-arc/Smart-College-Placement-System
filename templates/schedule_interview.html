@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Schedule Interview</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F3FF;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #4B3DBB;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #4B3DBB;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #4B3DBB;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📅 Schedule Interview</h2>
+
+    <a href="{{ url_for('admin_interviews') }}">← Back to Interviews</a>
+
+    <form method="POST">
+
+        <label>Select Student / Application</label>
+
+        <select name="application_id" required>
+            <option value="">Select Application</option>
+
+            {% for app in accepted_applications %}
+            <option value="{{ app[0] }}">
+                {{ app[1] }} - {{ app[2] }} (ID: {{ app[0] }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Interview Date & Time</label>
+        <input type="datetime-local" name="interview_date" required>
+
+        <label>Interview Mode</label>
+        <select name="interview_mode" required>
+            <option value="">Select Mode</option>
+            <option value="Online">Online</option>
+            <option value="Offline">Offline</option>
+        </select>
+
+        <label>Interviewer Name</label>
+        <input type="text" name="interviewer_name" required>
+
+        <button type="submit">Schedule Interview</button>
+
+    </form>
+
+</div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Applications</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F3FF;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #4B3DBB;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #4B3DBB;
+            color: white;
+        }
+
+        a {
+            color: #4B3DBB;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>📝 Student Job Applications</h2>
+
+    <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+
+    <table>
+        <tr>
+            <th>Application ID</th>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Job Title</th>
+            <th>Application Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for app in applications %}
+        <tr>
+            <td>{{ app[0] }}</td>
+            <td>{{ app[1] }}</td>
+            <td>{{ app[2] }}</td>
+            <td>{{ app[3] }}</td>
+            <td>{{ app[4] }}</td>
+            <td>{{ app[5] }}</td>
+
+<td>
+        <form method="POST"
+          action="{{ url_for('update_application', application_id=app[0]) }}"
+          style="display:inline;">
+
+        <button type="submit" name="status" value="Accepted">
+            Accept
+        </button>
+
+        <button type="submit" name="status" value="Rejected">
+            Reject
+        </button>
+
+        <button type="submit" name="status" value="Shortlisted"
+        style="background:#16A34A; color:white; padding:8px 12px;
+        border:none; border-radius:5px; cursor:pointer;">
+        Shortlist
+       </button>
+
+    </form>
+</td>
+
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7">No applications found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

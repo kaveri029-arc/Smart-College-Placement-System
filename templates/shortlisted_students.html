@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shortlisted Students</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F3FF;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #4B3DBB;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #4B3DBB;
+            color: white;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+
+        a {
+            color: #4B3DBB;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>⭐ Shortlisted Students</h2>
+
+    <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+
+    <table>
+        <tr>
+            <th>Application ID</th>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Job Title</th>
+            <th>Application Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+            <td>{{ student[4] }}</td>
+            <td class="status">{{ student[5] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No shortlisted students found.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+     <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

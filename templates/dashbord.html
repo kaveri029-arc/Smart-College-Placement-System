@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | SmartPlacement</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .dashboard-page {
+            display: flex;
+            min-height: 100vh;
+            background: #f3f4ff;
+        }
+        .sidebar {
+            width: 240px;
+            background: #29245f;
+            color: white;
+            padding: 30px 20px;
+        }
+        .sidebar h2 { margin-bottom: 35px; }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+        .sidebar a:hover { background: #5142c8; }
+        .dashboard-main {
+            flex: 1;
+            padding: 35px;
+        }
+        .welcome-box {
+            background: linear-gradient(120deg, #5142c8, #2671e9);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+        }
+        .stat-card h3 { color: #5142c8; font-size: 28px; }
+        .stat-card p { color: #777; margin-top: 8px; }
+        .dashboard-section {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 13px;
+        }
+        @media(max-width: 750px) {
+            .dashboard-page { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .stats { grid-template-columns: 1fr; }
+            .dashboard-main { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-page">
+
+   
+<aside class="sidebar">
+    <h2>SmartPlacement</h2>
+
+    <a href="/">🏠 Home</a>
+
+    <a href="{{ url_for('my_profile') }}">👤 My Profile</a>
+
+    <a href="/jobs">💼 Available Jobs</a>
+
+    <a href="{{ url_for('my_applications') }}">📝 My Applications</a>
+
+    <a href="{{ url_for('eligibility') }}">🎯 Eligibility</a>
+
+    <a href="{{ url_for('interviews') }}">📅 Interviews</a>
+    <a href="{{ url_for('upload_resume') }}">
+    📄 Upload Resume
+</a>
+
+    <a href="/logout">🚪 Logout</a>
+</aside>
+
+
+    <main class="dashboard-main">
+
+        <div class="welcome-box">
+            <h1>Welcome, {{ student_name }}!</h1>
+            <p>Manage your profile and explore placement opportunities.</p>
+        </div>
+
+        <h2>Dashboard Overview</h2>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>{{ available_jobs }}</h3>
+                <p>Available Jobs</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ applied_jobs }}</h3>   
+                 <p>Applied Jobs</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ eligible_jobs }}</h3>
+                <p>Eligible Jobs</p>
+            </div>
+        </div>
+
+        <div class="dashboard-section">
+            <h2>Placement Updates</h2>
+            <p>Welcome! Your placement activities will appear here.</p>
+        </div>
+
+    </main>
+</div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

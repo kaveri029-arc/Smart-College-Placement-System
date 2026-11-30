@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Jobs | SmartPlacement</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F5F3FF;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        h1 {
+            color: #5B4BDB;
+        }
+
+        .table-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #5B4BDB;
+            color: white;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #5B4BDB;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💼 Manage Jobs</h1>
+    <p>View all available placement jobs.</p>
+
+    <div class="table-box">
+
+        <table>
+            <tr>
+                <th>Job ID</th>
+                <th>Company</th>
+                <th>Job Title</th>
+                <th>Min Percentage</th>
+                <th>Package (LPA)</th>
+                <th>Location</th>
+                <th>Last Date</th>
+            </tr>
+
+            {% for job in jobs %}
+            <tr>
+                <td>{{ job[0] }}</td>
+                <td>{{ job[1] }}</td>
+                <td>{{ job[2] }}</td>
+                <td>{{ job[3] }}%</td>
+                <td>{{ job[4] }}</td>
+                <td>{{ job[5] }}</td>
+                <td>{{ job[6] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">No jobs available.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <a class="back" href="{{ url_for('admin_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

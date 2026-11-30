@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Applications</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>My Applications</h1>
+
+    {% if applications %}
+        {% for app in applications %}
+        <div class="card">
+            <h3>{{ app[1] }}</h3>
+            <p>Package: {{ app[2] }} LPA</p>
+            <p>Location: {{ app[3] }}</p>
+            <p>Status: {{ app[4] }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>You have not applied for any jobs yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

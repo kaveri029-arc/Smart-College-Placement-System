@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Interviews</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div style="padding:30px;">
+
+    <h1>📅 My Interviews</h1>
+
+    {% if interviews %}
+
+        {% for interview in interviews %}
+
+        <div class="card">
+
+            <h2>{{ interview[1] }}</h2>
+
+            <p><b>Date & Time:</b> {{ interview[2] or 'Not Scheduled' }}</p>
+
+            <p><b>Mode:</b> {{ interview[3] or 'Not Available' }}</p>
+
+            <p><b>Interview Link:</b>
+                {% if interview[4] %}
+                    <a href="{{ interview[4] }}" target="_blank">Join Interview</a>
+                {% else %}
+                    Not Available
+                {% endif %}
+            </p>
+
+            <p><b>Interviewer:</b> {{ interview[5] or 'Not Available' }}</p>
+
+            <p><b>Result:</b> {{ interview[6] or 'Pending' }}</p>
+
+            <p><b>Remarks:</b> {{ interview[7] or 'No Remarks' }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h3>No Interviews Scheduled Yet.</h3>
+        <p>Your interview details will appear here.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

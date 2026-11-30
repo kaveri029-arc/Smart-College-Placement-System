@@ -1,0 +1,299 @@
+﻿ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart College Placement System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6ff;
+            color: #25254b;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: #5b4bdb;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .logo h2 {
+            color: #5b4bdb;
+            font-size: 23px;
+        }
+
+        .logo p {
+            font-size: 11px;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 25px;
+            color: #333;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #5b4bdb;
+        }
+
+        .nav-register {
+            background: #5b4bdb;
+            color: white !important;
+            padding: 11px 20px;
+            border-radius: 7px;
+        }
+
+        .nav-register:hover {
+            background: #4032b5;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(120deg, #5b4bdb, #2671e9);
+            color: white;
+            text-align: center;
+            padding: 115px 20px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            background: rgba(255,255,255,0.17);
+            padding: 9px 18px;
+            border-radius: 30px;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            margin: 8px;
+            border-radius: 8px;
+            background: white;
+            color: #5b4bdb;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 30px;
+            color: #25254b;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-top: 12px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 25px;
+            margin-top: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 14px;
+            width: 280px;
+            box-shadow: 0 5px 20px #ddd;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px #d2ceef;
+        }
+
+        .card-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #5b4bdb;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #25254b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 8px;
+                display: inline-block;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .hero {
+                padding: 80px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
+
+            <div>
+                <h2>SmartPlacement</h2>
+                <p>College Placement Management System</p>
+            </div>
+        </div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/register" class="nav-register">Register</a>
+            <a href="/login">Login</a>
+        </div>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="tagline">YOUR FUTURE • OUR PRIORITY</div>
+
+        <h1>Smart College Placement System</h1>
+
+        <p>Your Career Starts Here!</p>
+
+        <a href="/register" class="btn">Get Started</a>
+        <a href="/login" class="btn btn-outline">Student Login</a>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+
+        <h2>Our Features</h2>
+
+        <p class="subtitle">
+            Everything you need to start your career journey.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">💼</div>
+                <h3>Job Opportunities</h3>
+                <p>Explore available placement opportunities and discover suitable jobs.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Eligibility Check</h3>
+                <p>Check your eligibility for different company placement opportunities.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📋</div>
+                <h3>Application Tracking</h3>
+                <p>Track your job applications and check your application status easily.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>Smart College Placement System</h3>
+        <p>Designed for TYBCS Project</p>
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

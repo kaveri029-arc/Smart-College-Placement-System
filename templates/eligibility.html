@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Eligibility</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Eligible Jobs</h1>
+
+    <p>Your Percentage: {{ percentage }}%</p>
+
+    {% if eligible_jobs %}
+        {% for job in eligible_jobs %}
+        <div class="card">
+            <h3>{{ job[1] }}</h3>
+            <p>Required Percentage: {{ job[2] }}%</p>
+            <p>Package: {{ job[3] }} LPA</p>
+            <p>Location: {{ job[4] }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No eligible jobs available.</p>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

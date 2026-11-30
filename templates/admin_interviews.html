@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Interviews</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F3FF;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #4B3DBB;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #4B3DBB;
+            color: white;
+        }
+
+        a {
+            color: #4B3DBB;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>📅 Interview Management</h2>
+
+    <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+
+    <table>
+        <tr>
+            <th>Interview ID</th>
+            <th>Student Name</th>
+            <th>Job Title</th>
+            <th>Interview Date</th>
+            <th>Mode</th>
+            <th>Interviewer</th>
+            <th>Result</th>
+        </tr>
+
+        {% for interview in interviews %}
+        <tr>
+            <td>{{ interview[0] }}</td>
+            <td>{{ interview[1] }}</td>
+            <td>{{ interview[2] }}</td>
+            <td>{{ interview[3] }}</td>
+            <td>{{ interview[4] }}</td>
+            <td>{{ interview[5] }}</td>
+            <td>{{ interview[6] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7">No interviews scheduled yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

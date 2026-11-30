@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Students</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F3FF;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #4B3DBB;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #4B3DBB;
+            color: white;
+        }
+
+        tr:hover {
+            background: #F5F3FF;
+        }
+
+        a {
+            color: #4B3DBB;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>👨‍🎓 Registered Students</h2>
+
+    <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+
+    <form method="GET" action="{{ url_for('admin_students') }}">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by student name or email..."
+        value="{{ search }}"
+        style="padding: 12px; width: 300px; border: 1px solid #ccc; border-radius: 6px;"
+    >
+
+    <button type="submit"
+        style="padding: 12px 20px; background: #4B3DBB; color: white; border: none; border-radius: 6px; cursor: pointer;">
+        Search
+    </button>
+
+    <a href="{{ url_for('admin_students') }}">Clear</a>
+</form>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Percentage</th>
+            <th>Passing Year</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+            <td>{{ student[4] }}</td>
+            <td>{{ student[5] }}%</td>
+            <td>{{ student[6] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7">No students registered yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+     <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

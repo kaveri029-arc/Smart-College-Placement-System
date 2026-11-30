@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Jobs | SmartPlacement</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6ff;
+            color: #29294d;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        nav h2 {
+            color: #5b4bdb;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #5b4bdb;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 45px 8%;
+        }
+
+        .container h1 {
+            margin-bottom: 10px;
+            color: #5b4bdb;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #e2e2ee;
+        }
+
+        .job-card h2 {
+            color: #5142c8;
+            margin-bottom: 12px;
+        }
+
+        .job-card p {
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background: #5b4bdb;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .apply-btn:hover {
+            background: #2671e9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>SmartPlacement</h2>
+        <a href="/dashboard">Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>Available Jobs</h1>
+        <p class="subtitle">
+            Explore the latest placement opportunities.
+        </p>
+
+        {% for job in jobs %}
+
+        <div class="job-card">
+
+            <h2>{{ job[1] }}</h2>
+
+            <p><strong>Description:</strong> {{ job[2] }}</p>
+
+            <p><strong>Required Skills:</strong> {{ job[3] }}</p>
+
+            <p><strong>Minimum Percentage:</strong> {{ job[4] }}%</p>
+
+            <p><strong>Package:</strong> {{ job[5] }} LPA</p>
+
+            <p><strong>Location:</strong> {{ job[6] }}</p>
+
+            <p><strong>Last Date:</strong> {{ job[7] }}</p>
+
+            <form action="{{ url_for('apply_job', job_id=job[0]) }}" method="POST">
+    <button type="submit" class="apply-btn">Apply Now</button>
+    </form>
+
+        </div>
+
+        {% else %}
+
+        <p>No jobs available currently.</p>
+
+        {% endfor %}
+
+    </div>
+     <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

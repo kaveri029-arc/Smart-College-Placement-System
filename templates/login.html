@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | SmartPlacement</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F5F3FF;
+            min-height: 100vh;
+        }
+
+        .registration-page {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* LEFT SECTION */
+        .registration-left {
+            width: 45%;
+            background: linear-gradient(145deg, #4B3DBB, #7567E8);
+            color: white;
+            padding: 55px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .brand span {
+            color: #DCD6FF;
+        }
+
+        .left-content {
+            max-width: 480px;
+        }
+
+        .left-content h1 {
+            font-size: 43px;
+            margin-bottom: 20px;
+        }
+
+        .left-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #EEEAFE;
+        }
+
+        .benefit {
+            margin: 18px 0;
+            font-size: 15px;
+        }
+
+        .left-footer {
+            font-size: 13px;
+            color: #DDD8FF;
+        }
+
+        /* RIGHT SECTION */
+        .registration-right {
+            width: 55%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+        }
+
+        .registration-card {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            padding: 42px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(75,61,187,0.12);
+        }
+
+        .registration-card h2 {
+            color: #352A91;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            width: 100%;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .form-group input {
+            display: block;
+            width: 100%;
+            height: 48px;
+            padding: 14px;
+            border: 1px solid #DDD9F5;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #FFFFFF;
+            color: #333333;
+        }
+
+        .form-group input:focus {
+            border-color: #5B4BDB;
+            box-shadow: 0 0 0 3px rgba(91,75,219,0.10);
+        }
+
+        /* PASSWORD FIELD */
+        .password-box {
+            display: flex;
+            width: 100%;
+            height: 48px;
+            align-items: center;
+            border: 1px solid #DDD9F5;
+            border-radius: 9px;
+            background: #FFFFFF;
+        }
+
+        .password-box:focus-within {
+            border-color: #5B4BDB;
+            box-shadow: 0 0 0 3px rgba(91,75,219,0.10);
+        }
+
+        .password-box input {
+            flex: 1;
+            min-width: 0;
+            height: 46px;
+            border: none;
+            box-shadow: none;
+            outline: none;
+            padding: 12px;
+            background: transparent;
+        }
+
+        .password-box input:focus {
+            border: none;
+            box-shadow: none;
+        }
+
+        .toggle-password {
+            flex-shrink: 0;
+            border: none;
+            background: transparent;
+            color: #5B4BDB;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        /* LOGIN BUTTON */
+        .login-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(120deg, #5B4BDB, #7567E8);
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #4031B5;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .form-footer a {
+            color: #5B4BDB;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #FFECEC;
+            color: #C62828;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media(max-width: 800px) {
+            .registration-page {
+                flex-direction: column;
+            }
+
+            .registration-left,
+            .registration-right {
+                width: 100%;
+            }
+
+            .registration-left {
+                min-height: 300px;
+                padding: 35px 25px;
+                gap: 35px;
+            }
+
+            .left-content h1 {
+                font-size: 32px;
+            }
+
+            .registration-right {
+                padding: 25px 15px;
+            }
+
+            .registration-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="registration-page">
+
+    <!-- LEFT SECTION -->
+    <div class="registration-left">
+
+        <div class="brand">
+            Smart<span>Placement</span>
+        </div>
+
+        <div class="left-content">
+
+            <h1>Welcome Back!</h1>
+
+            <p>
+                Login to explore placement opportunities
+                and manage your career journey.
+            </p>
+
+            <div class="benefit">✓ Explore Latest Job Opportunities</div>
+            <div class="benefit">✓ Check Placement Eligibility</div>
+            <div class="benefit">✓ Track Your Applications</div>
+            <div class="benefit">✓ Get Interview Updates</div>
+
+        </div>
+
+        <div class="left-footer">
+            Smart College Placement Management System
+        </div>
+
+    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="registration-right">
+
+        <div class="registration-card">
+
+            <h2>Student Login</h2>
+
+            <p class="subtitle">
+                Enter your account details to continue.
+            </p>
+
+            {% if message %}
+                <p class="error-message">{{ message }}</p>
+            {% endif %}
+
+            <form action="/login" method="POST">
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <label for="loginPassword">Password</label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            onclick="toggleLoginPassword()"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- LOGIN BUTTON -->
+                <button type="submit" class="login-btn">
+                    Login →
+                </button>
+
+            </form>
+
+            <p class="form-footer">
+                Don't have an account?
+                <a href="/register">Register here</a>
+            </p>
+
+            <p class="form-footer">
+                Are you an Admin?
+                <a href="/admin-login">Admin Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function toggleLoginPassword() {
+
+        const password = document.getElementById("loginPassword");
+        const button = document.getElementById("togglePassword");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Hide";
+        } else {
+            password.type = "password";
+            button.textContent = "Show";
+        }
+
+    }
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
