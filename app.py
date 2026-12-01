@@ -12,8 +12,30 @@ from werkzeug.security import (
 import psycopg2
 
 app = Flask(__name__)
-app.secret_key = "placement_project_secret_key"
+app.secret_key = os.getenv("SECRET_KEY")
 UPLOAD_FOLDER = "uploads"
+def get_db_connection():
+    try:
+        database_url = os.getenv("DATABASE_URL")
+        print("DATABASE_URL exists:", bool(database_url))
+        print("DATABASE_URL starts with postgres:", 
+      database_url.startswith("postgresql://") 
+        if database_url
+        else False)
+
+        if not database_url:
+            print("DATABASE_URL is not set!")
+            return None
+
+        conn = psycopg2.connect(
+            database_url,
+            sslmode="require"
+        )
+        return conn
+
+    except Exception as e:
+        print("Database connection error:", e)
+        return None
 ALLOWED_EXTENSIONS = {"pdf"}
 
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
